@@ -2,7 +2,7 @@
 
 ## Ejercicio 1
 > Haga una función que elimine el primer elemento del arreglo.*/
-function eliminarUltimoElemento (miArray) {
+function eliminarPrimerElemento (miArray) {
     miArray.splice(0,1);
     return miArray
 }
@@ -12,9 +12,9 @@ function eliminarUltimoElemento (miArray) {
 menos de 5 elementos, mostrar en pantalla un mensaje de error. */
 function eliminarTresDeCinco(miArray) {
     if (miArray.length > 5) {
-        miArray.slice(3,0);
-        return miArray
-    } else if (miArray.length < 5) {
+        const remanente = miArray.slice(0, -3);
+        return remanente
+    } else {
         console.error("Su arreglo tiene menos de 5 elementos");
     }
 }
@@ -23,10 +23,11 @@ function eliminarTresDeCinco(miArray) {
 > Haga una función que reciba un arreglo y un número. Tenemos que sumarle dicho número a cada elemento del arreglo y 
 devolver el arreglo modificado. */
 function sumarAlArray (num, miArray) {
+    const total = []
     miArray.forEach(elemento => {
-        elemento += num;        
+        total.push(elemento + num);        
     });
-    return miArray;
+    return total;
 }
 
 /* ## Ejercicio 4
@@ -64,11 +65,10 @@ function minSum(miArray) {
 maxAdjacentElementsProduct([9,5,10,2,24,-1])  # return (50)
 # 5 * 10 = 50 */
 function maxAdjacentElementsProduct(miArray) {
-    let mayor = 0;
+    let mayor = miArray[0] * miArray[1];
     for (let i = 1; i < miArray.length ; i++) {
         let producto = miArray[i-1] * miArray[i];
         if (producto > mayor) mayor = producto;
-        if (i === 1) mayor = producto;
     }
     return mayor;
 }
@@ -85,10 +85,11 @@ warnTheSheep(["sheep", "sheep", "sheep", "wolf"])
 # "No sigas comiendo ovejas!" */
 
 function warnTheSheep(ovejas) {
-    const ubicacionLobo = ovejas.toLowerCase().lastIndexOf('wolf');
+    const ovejasNormalizadas = ovejas.map(s => s.toLowerCase()).reverse();
+    const ubicacionLobo = ovejasNormalizadas.indexOf('wolf');
     if (ubicacionLobo === 0) {
         console.log("No sigas comiendo ovejas!");
     } else {
-        console.log(`Hey! Oveja numero ${ubicacionLobo-1}! El lobo esta cerca!`)
+        console.log(`Hey! Oveja numero ${ubicacionLobo}! El lobo esta cerca!`)
     }
 }
