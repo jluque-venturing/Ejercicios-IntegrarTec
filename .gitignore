@@ -1,1 +1,4 @@
 *.ini
+
+# Comando para borrar los archivos .ini de .git/ en caso de error al hacer comandos de git:
+#   Get-ChildItem -Path .git\refs -Recurse -Filter "desktop.ini" -Force | Remove-Item -Force
